@@ -1,0 +1,9 @@
+package com.example.habiticaagain.loginscreen
+
+interface Ui {
+    fun onName(string: String)
+    fun onPassword(string: String)
+    fun onRepeatPass(string: String)
+    fun onEmail(string: String)
+    fun onButtonClk()
+}

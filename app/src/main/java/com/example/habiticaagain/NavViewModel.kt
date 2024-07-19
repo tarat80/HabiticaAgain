@@ -13,7 +13,7 @@ class NavViewModel @Inject constructor() : ViewModel() {
     var state by mutableStateOf(NavState())
         private set
 
-    fun onLaunch() {
+    fun onNavigate() {
         state= if (state.isAuthorised) {
             state.copy(navigObject = NavigationObjects.Main)
         } else {
