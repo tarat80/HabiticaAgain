@@ -1,4 +1,4 @@
-package com.example.habiticaagain
+package com.example.habiticaagain.data
 /*
 import android.content.Context
 import androidx.preference.PreferenceManager

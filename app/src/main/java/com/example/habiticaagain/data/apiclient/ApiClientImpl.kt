@@ -1,4 +1,4 @@
-package com.example.habiticaagain.data
+package com.example.habiticaagain.data.apiclient
 /*
 import android.content.Context
 import com.example.habiticabobrkurwa.application.GSonFactoryCreator

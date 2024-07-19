@@ -1,24 +1,5 @@
-package com.example.habiticaagain.data.dataremote
+package com.example.habiticaagain.application.di
 
-import android.content.Context
-import com.example.habiticaagain.data.localStore.DataStoreWrapper
-
-import com.squareup.moshi.Moshi
-import dagger.Module
-import dagger.Provides
-import dagger.hilt.InstallIn
-import dagger.hilt.android.qualifiers.ApplicationContext
-import dagger.hilt.components.SingletonComponent
-import okhttp3.OkHttpClient
-import retrofit2.Converter
-import retrofit2.Retrofit
-import retrofit2.converter.moshi.MoshiConverterFactory
-import java.io.IOException
-import java.security.KeyStore
-import java.security.KeyStoreException
-import java.security.NoSuchAlgorithmException
-import java.security.cert.CertificateException
-import javax.inject.Singleton
 /*
 @Module
 @InstallIn(SingletonComponent::class)
