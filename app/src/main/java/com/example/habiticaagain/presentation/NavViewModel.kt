@@ -1,4 +1,4 @@
-package com.example.habiticaagain
+package com.example.habiticaagain.presentation
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -23,7 +23,7 @@ class NavViewModel @Inject constructor() : ViewModel() {
 }
 
 data class NavState(
-        val navigObject: NavigationObjects
+    val navigObject: NavigationObjects
         = NavigationObjects.IntroFirst,
-        val isAuthorised: Boolean = false
+    val isAuthorised: Boolean = false
 )

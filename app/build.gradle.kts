@@ -71,4 +71,14 @@ dependencies {
 
     implementation(libs.bundles.hilt)
     kapt(libs.hilt.compiler)
+
+    implementation(libs.com.squareup.retrofit2)
+    implementation(libs.com.squareup.retrofit2.converter.gson)
+    implementation (libs.okhttp)
+    implementation (libs.logging.interceptor)
+    implementation(libs.androidx.datastore.preferences)
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.1")
+    implementation("com.squareup.retrofit2:converter-moshi:2.9.0")
+
+
 }

@@ -1,4 +1,4 @@
-package com.example.habiticaagain
+package com.example.habiticaagain.presentation
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -20,11 +20,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.habiticaagain.loginscreen.LoginScreen
-import com.example.habiticaagain.loginscreen.LoginViewModel
-import com.example.habiticaagain.ui.theme.HabiticaAgainTheme
+import com.example.habiticaagain.presentation.loginscreen.LoginScreen
+import com.example.habiticaagain.presentation.loginscreen.LoginViewModel
+import com.example.habiticaagain.presentation.ui.theme.HabiticaAgainTheme
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
-
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

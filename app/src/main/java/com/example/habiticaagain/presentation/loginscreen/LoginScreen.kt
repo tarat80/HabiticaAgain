@@ -1,9 +1,10 @@
-package com.example.habiticaagain.loginscreen
+package com.example.habiticaagain.presentation.loginscreen
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -45,8 +46,7 @@ fun LoginScreen(
             value = state.repeatedPassword,
             onValueChange = {
                 function(
-                    UiCargo
-                        .RepeatedPassword(it)
+                    UiCargo.RepeatedPassword(it)
                 )
             },
             placeholder = {Text(text = "RepeatedPassword")}
@@ -58,5 +58,8 @@ fun LoginScreen(
             },
             placeholder = {Text(text = "Email")}
         )
+        Button(onClick = {   function(UiCargo.Button) }) {}
+
+        Text(text = state.toString())
     }
 }

@@ -1,4 +1,4 @@
-package com.example.habiticaagain.ui.theme
+package com.example.habiticaagain.presentation.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

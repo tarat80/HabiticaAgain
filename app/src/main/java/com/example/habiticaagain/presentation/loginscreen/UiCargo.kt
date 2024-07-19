@@ -1,4 +1,4 @@
-package com.example.habiticaagain.loginscreen
+package com.example.habiticaagain.presentation.loginscreen
 
 interface UiCargo {
 
@@ -21,8 +21,6 @@ interface UiCargo {
     }
 
     object Button : UiCargo {
-        override fun unpack(ui: Ui) {
-            TODO("Not yet implemented")
-        }
+        override fun unpack(ui: Ui) = ui.onButtonClk()
     }
 }

@@ -1,4 +1,4 @@
-package com.example.habiticaagain.loginscreen
+package com.example.habiticaagain.presentation.loginscreen
 
 interface Ui {
     fun onName(string: String)
