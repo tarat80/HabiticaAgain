@@ -6,4 +6,5 @@ interface Ui {
     fun onRepeatPass(string: String)
     fun onEmail(string: String)
     fun onButtonClk()
+    fun onScreenLoaded()
 }

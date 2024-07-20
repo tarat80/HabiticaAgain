@@ -1,4 +1,4 @@
-package com.example.habiticabobrkurwa.data.api.auth
+package com.example.habiticaagain.data.dataremote.auth
 
 class UserAuthSocial {
     var network: String? = null

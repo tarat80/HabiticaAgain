@@ -12,6 +12,7 @@ class HostConfig @Inject constructor(
     private val keyHelper: KeyHelper?,
     context: Context
 ) {
+   /*
     private suspend fun loadAPIKey(): String {
         val temp = dataStoreWrapper.authFlow().first()
         var apiKey = ""
@@ -22,5 +23,5 @@ class HostConfig @Inject constructor(
             dataStoreWrapper.putApiKey("")
         }
         return apiKey
-    }
+    }*/
 }

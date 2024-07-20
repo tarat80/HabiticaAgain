@@ -1,7 +1,7 @@
 package com.example.habiticaagain.data.dataremote
 
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
-import com.example.habiticabobrkurwa.data.api.auth.UserAuthSocial
+import com.example.habiticaagain.data.dataremote.auth.UserAuthSocial
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.POST

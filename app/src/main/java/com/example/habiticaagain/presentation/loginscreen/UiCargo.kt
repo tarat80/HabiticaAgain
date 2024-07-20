@@ -23,4 +23,8 @@ interface UiCargo {
     object Button : UiCargo {
         override fun unpack(ui: Ui) = ui.onButtonClk()
     }
+
+    object ScreenLoad: UiCargo {
+        override fun unpack(ui: Ui) =ui.onScreenLoaded()
+    }
 }

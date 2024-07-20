@@ -5,7 +5,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.habiticaagain.data.EncryptedFileWrapper
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
+import com.example.habiticaagain.data.localStore.DataStoreWrapper
 import com.example.habiticaagain.data.repository.LoginRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -14,7 +16,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoginViewModel @Inject constructor(
-    private val loginRepository: LoginRepository
+    private val loginRepository: LoginRepository,
+    private val dataStoreWrapper: DataStoreWrapper,
+    private val encryptedFileWrapper: EncryptedFileWrapper
 ) : ViewModel(), Ui {
 
     var state by mutableStateOf(LoginState())
@@ -39,17 +43,31 @@ class LoginViewModel @Inject constructor(
     }
 
     override fun onButtonClk() {
+
         job?.cancel()
         job = viewModelScope.launch {
-            val result = loginRepository.onLogin(UserAuth())
-            state = state.copy(
-                apitoken = result.apiToken,
-                id = result.id
-            )
+            loginRepository.onLogin(UserAuth()).let { result ->
+                if (
+                    result.apiToken.isNotBlank() &&
+                    result.id.isNotBlank()
+                ) {
+                    dataStoreWrapper.setAuthorState(true)
+                    encryptedFileWrapper.writeEncryptedUnsafe(
+                        result.apiToken + result.id
+                    )
+                }
+            }
         }
     }
 
-    fun onAnyclk(uiCargo: UiCargo) {
+    override fun onScreenLoaded() {
+        viewModelScope.launch {
+            dataStoreWrapper.setAuthorState(false)
+            encryptedFileWrapper.clear()
+        }
+    }
+
+    fun onAnyClk(uiCargo: UiCargo) {
         uiCargo.unpack(this)
     }
 }
@@ -60,7 +78,5 @@ data class LoginState(
     val password: String = "",
     val repeatedPassword: String = "",
     val email: String = "",
-    val apitoken: String = "",
-    val token: String = "",
     val id: String = "",
 )

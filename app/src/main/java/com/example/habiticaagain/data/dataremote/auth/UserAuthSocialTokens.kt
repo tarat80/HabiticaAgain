@@ -1,4 +1,4 @@
-package com.example.habiticabobrkurwa.data.api.auth
+package com.example.habiticaagain.data.dataremote.auth
 
 @Suppress("PropertyName")
 class UserAuthSocialTokens {

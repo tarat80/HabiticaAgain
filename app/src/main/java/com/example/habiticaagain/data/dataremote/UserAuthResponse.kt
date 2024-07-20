@@ -4,12 +4,12 @@ import com.example.habiticaagain.domain.mapper.ConvertibleTo
 import com.example.habiticaagain.presentation.loginscreen.UserAuthResponseUi
 
 class UserAuthResponse (
-    var apiToken: String,
+    private var apiToken: String,
     val newUser: Boolean,
-    val id: String
+    private val id: String
 ): ConvertibleTo<UserAuthResponseUi> {
 
-    var token: String
+    private var token: String
         get() { return apiToken }
         set(value) { apiToken = value }
 

@@ -25,6 +25,7 @@ import com.example.habiticaagain.presentation.loginscreen.LoginViewModel
 import com.example.habiticaagain.presentation.ui.theme.HabiticaAgainTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.serialization.Serializable
+
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,10 +34,18 @@ class MainActivity : ComponentActivity() {
         setContent {
             HabiticaAgainTheme {
                 val navController = rememberNavController()
-                val navViewModel by viewModels<NavViewModel>()
-                val navState = navViewModel.state
-                LaunchedEffect(key1 = true) {
-                    navViewModel.onNavigate()
+                val mainViewModel by viewModels<MainViewModel>()
+                val navState = mainViewModel.state
+                LaunchedEffect(key1 = navState.isAuth) {
+                    if (navState.isAuth) {
+                        navController.navigate(
+                            NavigationObjects.Main
+                        )
+                    } else {
+                        navController.navigate(
+                            NavigationObjects.Login
+                        )
+                    }
                 }
                 NavHost(
                     navController = navController,
@@ -100,7 +109,7 @@ class MainActivity : ComponentActivity() {
 
                         LoginScreen(
                             state = state,
-                            function = loginViewModel::onAnyclk
+                            function = loginViewModel::onAnyClk
                         )
                     }
                     composable<NavigationObjects.Main> {
