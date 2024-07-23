@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.habiticaagain.data.dataremote.apiclient.ApiClient
+import com.example.habiticaagain.data.dataremote.apiclient.NotificationsManager
 import com.example.habiticaagain.data.localStore.DataStoreWrapper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -13,24 +15,28 @@ import javax.inject.Inject
 @HiltViewModel
 class MainViewModel @Inject constructor(
     private val dataStoreWrapper: DataStoreWrapper,
+    private val apiClient: ApiClient,
+    private val notificationsManager: NotificationsManager
 ) : ViewModel() {
 
-init{
-    viewModelScope.launch {
-        dataStoreWrapper.authFlow().collect {
-            state=state.copy(isAuth = it.isAuthorized)
+    init {
+        viewModelScope.launch {
+            dataStoreWrapper.authFlow().collect {
+                state = state.copy(isAuth = it.isAuthorized)
+                apiClient.buildApi(state.isAuth ?:false)
+            }
         }
     }
-}
 
-    var state by mutableStateOf(NavState())
+    var state by mutableStateOf(State())
         private set
 
-    fun onNavigate(){}
+
 }
 
-data class NavState(
-    val navigObject: NavigationObjects
-        = NavigationObjects.IntroFirst,
-    val isAuth : Boolean = false
-    )
+data class State(
+    val navObject: Nav
+    = Nav.IntroFirst,
+    val isAuth: Boolean? = null,
+    val notifs: String = ""
+)

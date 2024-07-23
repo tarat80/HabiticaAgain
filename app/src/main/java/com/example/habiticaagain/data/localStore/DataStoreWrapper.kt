@@ -32,7 +32,7 @@ interface DataStoreWrapper {
             application.dataStore.data.collect {
                 emit(
                     Auth(
-                        it[isAuth] ?: false
+                        it[isAuth]
                     )
                 )
             }
@@ -46,7 +46,6 @@ interface DataStoreWrapper {
     }
 }
 
-
 data class Auth(
-    val isAuthorized: Boolean
+    val isAuthorized: Boolean?
 )

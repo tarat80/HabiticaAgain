@@ -14,17 +14,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.habiticaagain.presentation.authorizedArea.AuthorizedArea
 import com.example.habiticaagain.presentation.loginscreen.LoginScreen
 import com.example.habiticaagain.presentation.loginscreen.LoginViewModel
 import com.example.habiticaagain.presentation.ui.theme.HabiticaAgainTheme
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.serialization.Serializable
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -33,115 +35,102 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             HabiticaAgainTheme {
-                val navController = rememberNavController()
                 val mainViewModel by viewModels<MainViewModel>()
+                val mainNavController = rememberNavController()
                 val navState = mainViewModel.state
                 LaunchedEffect(key1 = navState.isAuth) {
-                    if (navState.isAuth) {
-                        navController.navigate(
-                            NavigationObjects.Main
-                        )
-                    } else {
-                        navController.navigate(
-                            NavigationObjects.Login
+                    navState.isAuth?.let {
+                        mainNavController.navigate(
+                            if (it) {
+                                Nav.Authorized
+                            } else {
+                                Nav.Login
+                            }
                         )
                     }
                 }
                 NavHost(
-                    navController = navController,
-                    startDestination = navState.navigObject
+                    navController = mainNavController,
+                    startDestination = navState.navObject
                 ) {
-                    composable<NavigationObjects.IntroFirst> {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.primaryContainer)
-                                .clickable {
-                                    navController.navigate(
-                                        NavigationObjects.IntroSecond
-                                    )
-                                },
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.Center
-                        ) {
-                            Text(text = "IntroFirst")
-
-                            Button(onClick = {
-                                navController.navigate(NavigationObjects.Login)
-                            }) {
-                                Text(text = "Skip")
-                            }
-                        }
-                    }
-                    composable<NavigationObjects.IntroSecond> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.primaryContainer)
-                                .clickable {
-                                    navController.navigate(
-                                        NavigationObjects.IntroThird
-                                    )
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(text = "IntroSecond")
-                        }
-                    }
-                    composable<NavigationObjects.IntroThird> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.primaryContainer)
-                                .clickable {
-                                    navController.navigate(
-                                        NavigationObjects.Login
-                                    )
-                                },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(text = "IntroThird")
-                        }
-                    }
-                    composable<NavigationObjects.Login> {
+                    composable<Nav.IntroFirst> { FirstIntro(mainNavController) }
+                    composable<Nav.IntroSecond> { SecondIntro(mainNavController) }
+                    composable<Nav.IntroThird> { ThirdIntro(mainNavController) }
+                    composable<Nav.Login> {
                         val loginViewModel by viewModels<LoginViewModel>()
                         val state = loginViewModel.state
-
                         LoginScreen(
                             state = state,
                             function = loginViewModel::onAnyClk
                         )
                     }
-                    composable<NavigationObjects.Main> {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(MaterialTheme.colorScheme.primaryContainer),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(text = "Main")
-                        }
-                    }
+                    composable<Nav.Authorized> { AuthorizedArea(mainNavController) }
                 }
+            }
+        }
+    }
+
+
+
+
+
+    @Composable
+    private fun ThirdIntro(navController: NavHostController) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .clickable {
+                    navController.navigate(
+                        Nav.Login
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(text = "IntroThird")
+        }
+    }
+
+    @Composable
+    private fun SecondIntro(navController: NavHostController) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .clickable {
+                    navController.navigate(
+                        Nav.IntroThird
+                    )
+                },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(text = "IntroSecond")
+        }
+    }
+
+    @Composable
+    private fun FirstIntro(navController: NavHostController) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.primaryContainer)
+                .clickable {
+                    navController.navigate(
+                        Nav.IntroSecond
+                    )
+                },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Text(text = "IntroFirst")
+
+            Button(onClick = {
+                navController.navigate(Nav.Login)
+            }) {
+                Text(text = "Skip")
             }
         }
     }
 }
 
-interface NavigationObjects {
 
-    @Serializable
-    object IntroFirst : NavigationObjects
-
-    @Serializable
-    object IntroSecond : NavigationObjects
-
-    @Serializable
-    object IntroThird : NavigationObjects
-
-    @Serializable
-    object Login : NavigationObjects
-
-    @Serializable
-    object Main : NavigationObjects
-}

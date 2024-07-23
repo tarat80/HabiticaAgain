@@ -1,9 +1,11 @@
 package com.example.habiticaagain.data.dataremote
 
+import com.example.habiticaagain.domain.models.User
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
 import com.example.habiticaagain.data.dataremote.auth.UserAuthSocial
 import retrofit2.http.Body
 import retrofit2.http.DELETE
+import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 
@@ -19,7 +21,7 @@ interface ApiService {
     @POST("user/auth/local/login")
     suspend fun connectLocal(
         @Body auth: UserAuth,
-    ): HabitResponse<String?>
+    ): HabitResponse<UserAuthResponse?>
 
     @POST("user/auth/social")
     suspend fun connectSocial(
@@ -30,6 +32,9 @@ interface ApiService {
     suspend fun disconnectSocial(
         @Path("network") network: String,
     ): HabitResponse<Void>
+
+    @GET("user/")
+    suspend fun getUser(): HabitResponse<User>
 
 
     companion object{
