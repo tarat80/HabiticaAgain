@@ -8,6 +8,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader.HeaderViewModel
 
 @Composable
 fun DrawerHost(
@@ -18,17 +19,24 @@ fun DrawerHost(
 
     val scope = rememberCoroutineScope()
 
-    val mediumNavController = rememberNavController()
+    val middleController = rememberNavController()
 
     ModalNavigationDrawer(
         drawerState = drawerState,
-        drawerContent = { DrawerMenu(drawerState, scope, mediumNavController) },
+        drawerContent = {
+            DrawerMenu(
+                drawerState = drawerState,
+                scope = scope,
+                middleController = middleController,
+                mainController = mainNavController
+            )
+        },
         content = {
-            DrawerScreens(drawerState, scope, mediumNavController)
+            DrawerScreens(
+                drawerState, scope, middleController)
         }
     )
 }
-
 
 
 /*

@@ -23,6 +23,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.habiticaagain.presentation.authorizedArea.AuthorizedArea
+import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader.HeaderViewModel
 import com.example.habiticaagain.presentation.loginscreen.LoginScreen
 import com.example.habiticaagain.presentation.loginscreen.LoginViewModel
 import com.example.habiticaagain.presentation.ui.theme.HabiticaAgainTheme
@@ -64,7 +65,11 @@ class MainActivity : ComponentActivity() {
                             function = loginViewModel::onAnyClk
                         )
                     }
-                    composable<Nav.Authorized> { AuthorizedArea(mainNavController) }
+                    composable<Nav.Authorized> {
+                        AuthorizedArea(
+                            mainNavController
+                        )
+                    }
                 }
             }
         }

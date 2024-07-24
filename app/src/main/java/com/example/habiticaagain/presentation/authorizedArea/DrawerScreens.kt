@@ -1,6 +1,7 @@
 package com.example.habiticaagain.presentation.authorizedArea
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +19,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.habiticaagain.R
 import com.example.habiticaagain.presentation.Nav
+import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.TasksScreen
+import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader.HeaderViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -27,6 +30,33 @@ fun DrawerScreens(
     scope: CoroutineScope,
     navController: NavHostController
 ) {
+    NavHost(navController = navController, startDestination = Nav.Tasks) {
+        composable<Nav.Tasks> {
+            TasksScreen()
+        }
+        composable<Nav.Notifications> { }
+        composable<Nav.Messages> { }
+        composable<Nav.Settings> { }
+        composable<Nav.Skills> { }
+        composable<Nav.Stats> { }
+        composable<Nav.Achievements> { }
+        composable<Nav.Market> { }
+        composable<Nav.Quests> { }
+        composable<Nav.Customizations> { }
+        composable<Nav.SeasonalShop> { }
+        composable<Nav.TimeTravelers> { }
+        composable<Nav.CustomizeAvatar> { }
+        composable<Nav.Equipment> { }
+        composable<Nav.Items> { }
+        composable<Nav.PetsMounts> { }
+        composable<Nav.PurchaseGems> { }
+        composable<Nav.Subscription> { }
+        composable<Nav.Party> { }
+        composable<Nav.Challenges> { }
+        composable<Nav.News> { }
+        composable<Nav.Support> { }
+        composable<Nav.About> { }
+    }
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.Start,
@@ -48,29 +78,5 @@ fun DrawerScreens(
             )
         }
 
-    }
-    NavHost(navController = navController, startDestination = Nav.Tasks) {
-        composable<Nav.Tasks> { }
-        composable<Nav.Notifications> { }
-        composable<Nav.Messages> { }
-        composable<Nav.Options> { }
-        composable<Nav.Skills> { }
-        composable<Nav.Stats> { }
-        composable<Nav.Achievements> { }
-        composable<Nav.Market> { }
-        composable<Nav.Quests> { }
-        composable<Nav.Customizations> { }
-        composable<Nav.SeasonalShop> { }
-        composable<Nav.TimeTravelers> { }
-        composable<Nav.CustomizeAvatar> { }
-        composable<Nav.Equipment> { }
-        composable<Nav.Items> { }
-        composable<Nav.PetsMounts> { }
-        composable<Nav.PurchaseGems> { }
-        composable<Nav.Party> { }
-        composable<Nav.Challenges> { }
-        composable<Nav.News> { }
-        composable<Nav.Support> { }
-        composable<Nav.About> { }
     }
 }

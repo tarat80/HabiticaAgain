@@ -24,7 +24,7 @@ interface Nav {
     object Tasks : Nav
 
     @Serializable
-    object Options : Nav
+    object Settings : Nav
 
     @Serializable
     object Notifications : Nav
