@@ -5,15 +5,20 @@ import java.util.Date
 
 
 
-class User (
+data class User (
     @SerializedName("_id")
-    var id: String = "",
+    val id: String = "",
     @SerializedName("_v")
-    var versionNumber: Int = 0,
-    var balance: Double = 0.toDouble(),
-    var lastCron: Date? = null,
-    var needsCron: Boolean = false,
-    var loginIncentives: Int = 0,
-    var streakCount: Int = 0,
-    var stats: Stats
+    val versionNumber: Int = 0,
+    @SerializedName("balance")
+    val balance: Double = 0.toDouble(),
+    @SerializedName("stats")
+    val stats: Stats,
+    val lastCron: Date? = null,
+    val needsCron: Boolean = false,
+    val loginIncentives: Int = 0,
+    val streakCount: Int = 0,
+    @SerializedName("profile")
+    val profile: Profile,
+
 )
