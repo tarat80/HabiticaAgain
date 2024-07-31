@@ -1,13 +1,13 @@
 package com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader
 
-import com.example.habiticaagain.domain.models.User
+import com.example.habiticaagain.data.localdatabase.UserFromBase
 
 interface Cargo {
 
     fun <T : Any> combine(mapper: Mapper<T>, previousState: T): T
 
     interface Mapper<T : Any> {
-        fun onSuccess(data: User, previousState: T): T
+        fun onSuccess(data: UserFromBase, previousState: T): T
         fun onLoading(isLoading: Boolean, previousState: T): T
         fun onBlank(previousState: T): T
     }
@@ -17,7 +17,7 @@ interface Cargo {
             mapper.onLoading(isLoading, previousState)
     }
 
-    data class Success(private val data: User) : Cargo {
+    data class Success(private val data: UserFromBase) : Cargo {
         override fun <T : Any> combine(mapper: Mapper<T>, previousState: T): T =
             mapper.onSuccess(data, previousState)
     }

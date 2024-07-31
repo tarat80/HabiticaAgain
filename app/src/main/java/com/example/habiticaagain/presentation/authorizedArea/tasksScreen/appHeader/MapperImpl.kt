@@ -1,24 +1,25 @@
 package com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader
 
-import com.example.habiticaagain.domain.models.User
+import com.example.habiticaagain.data.localdatabase.UserFromBase
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class MapperImpl @Inject constructor() : Cargo.Mapper<HeaderState> {
-    override fun onSuccess(data: User, previousState: HeaderState): HeaderState {
+
+    override fun onSuccess(data: UserFromBase, previousState: HeaderState): HeaderState {
         return previousState.copy(
-            displayName = data.profile.name,
-            hp = data.stats.hp,
-            maxHp = data.stats.maxHealth,
-            exp = data.stats.exp,
-            maxExp = data.stats.toNextLevel,
-            mana = data.stats.mp,
-            maxMana = data.stats.maxMP,
-            rpgClass = data.stats.habitClass,
-            level = data.stats.lvl.toString(),
-            greenCrystals = (data.balance*4).toInt().toString(),
-            habiticGold = data.stats.gp.toInt().toString()
+            displayName = data.displayName,
+            hp = data.hp,
+            maxHp = data.maxHp,
+            exp = data.exp,
+            maxExp = data.maxExp,
+            mana = data.mana,
+            maxMana = data.maxMana,
+            rpgClass = data.rpgClass,
+            level = data.level,
+            greenCrystals = data.greenCrystals.toString(),
+            habiticGold = data.habiticGold.toString()
         )
     }
 

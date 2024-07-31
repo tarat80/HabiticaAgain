@@ -5,10 +5,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.habiticaagain.data.EncryptedFileWrapper
+import com.example.habiticaagain.data.localStore.EncryptedFileWrapper
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
 import com.example.habiticaagain.data.localStore.DataStoreWrapper
-import com.example.habiticaagain.data.repository.LoginRepository
+import com.example.habiticaagain.presentation.loginscreen.repository.LoginRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -51,7 +51,7 @@ class LoginViewModel @Inject constructor(
                     result.apiToken.isNotBlank() &&
                     result.id.isNotBlank()
                 ) {
-                    dataStoreWrapper.setAuthorState(true)
+                    dataStoreWrapper.setAuthorizationState(true, result.id)
                     encryptedFileWrapper.writeEncryptedUnsafe(
                         result.apiToken + result.id
                     )
@@ -62,7 +62,7 @@ class LoginViewModel @Inject constructor(
 
     override fun onScreenLoaded() {
         viewModelScope.launch {
-            dataStoreWrapper.setAuthorState(false)
+            dataStoreWrapper.setAuthorizationState(false,"")
             encryptedFileWrapper.clear()
         }
     }

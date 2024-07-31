@@ -38,21 +38,3 @@ fun DrawerHost(
     )
 }
 
-
-/*
- vm: AuthorizedViewModel,
-    string: String
-
-
-    Column(
-verticalArrangement = Arrangement.Center,
-modifier = Modifier.padding(padding)
-) {
-    Text(text = vm.state)
-
-    Text(text = string)
-
-    Button(onClick = { vm.onBtnClk() }) {
-
-    }
- */

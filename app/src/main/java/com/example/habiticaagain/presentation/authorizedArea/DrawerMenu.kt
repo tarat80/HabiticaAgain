@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import com.example.habiticaagain.presentation.Nav
 import kotlinx.coroutines.CoroutineScope
@@ -25,10 +26,11 @@ fun DrawerMenu(
     drawerState: DrawerState,
     scope: CoroutineScope,
     mainController: NavHostController,
-    middleController: NavHostController
+    middleController: NavHostController,
+    viewModel: DraverMenuViewModel = hiltViewModel()
 ) {
 
-    var selectedItem by remember { mutableStateOf(menuItems()[0]) }
+    val selectedItem = viewModel.state
 
     ModalDrawerSheet(
         drawerContainerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -40,7 +42,7 @@ fun DrawerMenu(
                         label = { Text(item.name) },
                         selected = item.name == selectedItem.name,
                         onClick = {
-                            selectedItem = item
+                            viewModel.onClick(item)
                             scope.launch {
                                 drawerState.close()
                                 middleController.navigate(item.nav)

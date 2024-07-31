@@ -6,6 +6,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
@@ -14,9 +15,13 @@ import javax.inject.Singleton
 
 interface DataStoreWrapper {
 
-    suspend fun authFlow(): Flow<Auth>
+    suspend fun authFlow(): Flow<Boolean?>
 
-    suspend fun setAuthorState(boolean: Boolean)
+    suspend fun idFlow(): Flow<String>
+
+    suspend fun lngFlow(): Flow<String>
+
+    suspend fun setAuthorizationState(isAut: Boolean, id : String)
 
     @Singleton
     class BaseD @Inject constructor(
@@ -24,28 +29,34 @@ interface DataStoreWrapper {
     ) : DataStoreWrapper {
 
         private val Context.dataStore: DataStore<Preferences> by
-        preferencesDataStore(name = "authorize_state")
+        preferencesDataStore(name = "state")
 
         private val isAuth = booleanPreferencesKey("isAuthorized")
 
+        private val userId = stringPreferencesKey("userId")
+
+        private val language = stringPreferencesKey("lng")
+
         override suspend fun authFlow() = flow {
-            application.dataStore.data.collect {
-                emit(
-                    Auth(
-                        it[isAuth]
-                    )
-                )
-            }
+            application.dataStore
+                .data.collect { emit(it[isAuth]) }
         }
 
-        override suspend fun setAuthorState(boolean: Boolean) {
-            application.dataStore.edit { keys ->
-                keys[isAuth] = boolean
+        override suspend fun idFlow(): Flow<String> =flow {
+            application.dataStore
+                .data.collect { emit(it[userId] ?:"") }
+        }
+
+        override suspend fun lngFlow(): Flow<String> = flow{
+            application.dataStore
+                .data.collect { emit(it[language] ?:"en") }
+        }
+
+        override suspend fun setAuthorizationState(isAut: Boolean, id : String) {
+            application.dataStore.edit {
+                it[isAuth] = isAut
+                it[userId] =id
             }
         }
     }
 }
-
-data class Auth(
-    val isAuthorized: Boolean?
-)

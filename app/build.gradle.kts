@@ -82,5 +82,9 @@ dependencies {
 
     implementation(libs.androidx.security.crypto.ktx)
 
-    implementation ("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation (libs.androidx.hilt.navigation.compose)
+
+    implementation(libs.room.ktx)
+    implementation(libs.room.runtime)
+    kapt(libs.room.compiler)
 }

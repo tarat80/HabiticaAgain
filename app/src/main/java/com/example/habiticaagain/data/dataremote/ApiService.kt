@@ -1,13 +1,17 @@
 package com.example.habiticaagain.data.dataremote
 
-import com.example.habiticaagain.domain.models.User
+import com.example.habiticaagain.data.dataremote.modelsRemote.user.User
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
 import com.example.habiticaagain.data.dataremote.auth.UserAuthSocial
+import com.example.habiticaagain.data.dataremote.modelsRemote.ContentResult
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
     @POST("user/auth/local/login")
@@ -35,6 +39,13 @@ interface ApiService {
 
     @GET("user/")
     suspend fun getUser(): HabitResponse<User>
+
+    @GET("content")
+    suspend fun getContent(
+        @Query("language") language: String
+    ): HabitResponse<ContentResult>
+
+
 
 
     companion object{

@@ -1,5 +1,6 @@
 package com.example.habiticaagain.application.di
 
+
 import com.squareup.moshi.Moshi
 import dagger.Module
 import dagger.Provides
@@ -22,4 +23,5 @@ class RemoteDataModule {
     fun providesMoshi(): Moshi {
         return Moshi.Builder().build()
     }
+
 }

@@ -1,8 +1,7 @@
 package com.example.habiticaagain.data.dataremote.apiclient
 
 import android.content.Context
-import com.example.habiticaagain.data.EncryptedFileWrapper
-import com.example.habiticaagain.data.localStore.DataStoreWrapper
+import com.example.habiticaagain.data.localStore.EncryptedFileWrapper
 import dagger.hilt.android.qualifiers.ApplicationContext
 import okhttp3.Cache
 import okhttp3.OkHttpClient

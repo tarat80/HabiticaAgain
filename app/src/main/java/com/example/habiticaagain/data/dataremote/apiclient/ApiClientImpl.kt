@@ -1,10 +1,12 @@
 package com.example.habiticaagain.data.dataremote.apiclient
 
+import android.util.Log
 import com.example.habiticaagain.data.dataremote.ApiService
 import com.example.habiticaagain.data.dataremote.ApiService.Companion.BASE_URL
 import com.example.habiticaagain.data.dataremote.UserAuthResponse
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
-import com.example.habiticaagain.domain.models.User
+import com.example.habiticaagain.data.dataremote.modelsRemote.ContentResult
+import com.example.habiticaagain.data.dataremote.modelsRemote.user.User
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.create
@@ -26,8 +28,8 @@ class ApiClientImpl @Inject constructor(
             .Builder()
             .baseUrl(BASE_URL)
             .client(client.getOkhttpClient(isAuth))
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
+           .addConverterFactory(GsonConverterFactory.create())
+           .build()
             .create()
     }
 
@@ -44,5 +46,9 @@ class ApiClientImpl @Inject constructor(
 
     override suspend fun retrieveUser(): User? {
         return  process { apiService.getUser() }
+    }
+
+    override suspend fun getContent(language: String): ContentResult? {
+        return process { apiService.getContent(language) }
     }
 }

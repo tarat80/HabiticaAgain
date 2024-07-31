@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.habiticaagain.presentation.authorizedArea.AuthorizedArea
 import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader.HeaderViewModel
+import com.example.habiticaagain.presentation.intro.introfirst.FirstIntro
+import com.example.habiticaagain.presentation.intro.introsecond.SecondIntro
+import com.example.habiticaagain.presentation.intro.introthird.ThirdIntro
 import com.example.habiticaagain.presentation.loginscreen.LoginScreen
 import com.example.habiticaagain.presentation.loginscreen.LoginViewModel
 import com.example.habiticaagain.presentation.ui.theme.HabiticaAgainTheme
@@ -66,76 +70,22 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable<Nav.Authorized> {
-                        AuthorizedArea(
-                            mainNavController
-                        )
+                        AuthorizedArea(mainNavController)
                     }
                 }
             }
         }
     }
-
-
-
-
-
-    @Composable
-    private fun ThirdIntro(navController: NavHostController) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .clickable {
-                    navController.navigate(
-                        Nav.Login
-                    )
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "IntroThird")
-        }
-    }
-
-    @Composable
-    private fun SecondIntro(navController: NavHostController) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .clickable {
-                    navController.navigate(
-                        Nav.IntroThird
-                    )
-                },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "IntroSecond")
-        }
-    }
-
-    @Composable
-    private fun FirstIntro(navController: NavHostController) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .clickable {
-                    navController.navigate(
-                        Nav.IntroSecond
-                    )
-                },
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Text(text = "IntroFirst")
-
-            Button(onClick = {
-                navController.navigate(Nav.Login)
-            }) {
-                Text(text = "Skip")
-            }
-        }
-    }
 }
+
+
+
+
+
+
+
+
+
+
 
 
