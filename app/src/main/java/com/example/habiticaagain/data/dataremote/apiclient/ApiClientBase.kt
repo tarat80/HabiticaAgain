@@ -13,7 +13,7 @@ abstract class ApiClientBase(
    private val notificationsManager: NotificationsManager,
    // private val dialogs: ConnectionProblemDialogs,
   //  val converter: Converter.Factory
-    ) : ApiClient {
+    ) {
 
     private suspend fun <T> processResponse(habitResponse: HabitResponse<T>): T? {
     //    habitResponse.notifications?.let {

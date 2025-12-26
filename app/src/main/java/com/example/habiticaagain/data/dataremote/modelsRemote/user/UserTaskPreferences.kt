@@ -1,8 +1,11 @@
 package com.example.habiticaagain.data.dataremote.modelsRemote.user
 
+import com.google.gson.JsonObject
+
 
 data class UserTaskPreferences(
-    val confirmScoreNotes: Boolean = false,
-    val mirrorGroupTasks: List<String> = listOf(),
-    val groupByChallenge: Boolean = false
+    val activeFilter: JsonObject,
+    val groupByChallenge: Boolean,
+    val confirmScoreNotes: Boolean,
+    val mirrorGroupTasks: List<String>,
 )

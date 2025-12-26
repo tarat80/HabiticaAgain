@@ -1,7 +1,6 @@
 package com.example.habiticaagain.presentation.authorizedArea
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,10 +20,13 @@ import androidx.navigation.compose.composable
 import com.example.habiticaagain.R
 import com.example.habiticaagain.presentation.Nav
 import com.example.habiticaagain.presentation.authorizedArea.achievements.AchievementsScreen
+import com.example.habiticaagain.presentation.authorizedArea.equipment.EquipmentScreen
 import com.example.habiticaagain.presentation.authorizedArea.inventoryitems.InventoryItems
+import com.example.habiticaagain.presentation.authorizedArea.petsmounts.PetsMounts
 import com.example.habiticaagain.presentation.authorizedArea.skills.SkillsScreen
+import com.example.habiticaagain.presentation.authorizedArea.stats.StatsScreen
 import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.TasksScreen
-import com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader.HeaderViewModel
+import com.example.habiticaagain.presentation.authorizedArea.timetravelersshop.TimeTravelers
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -35,32 +37,30 @@ fun DrawerScreens(
     navController: NavHostController
 ) {
 
-    val viewModel: DraverMenuViewModel = hiltViewModel()
+    val drawerMenuViewModel: DrawerMenuViewModel = hiltViewModel()
 
     NavHost(navController = navController, startDestination = Nav.Tasks) {
-        composable<Nav.Tasks> {
-            TasksScreen()
-        }
+        composable<Nav.Tasks> { TasksScreen() }
         composable<Nav.Notifications> { }
         composable<Nav.Messages> { }
         composable<Nav.Settings> { }
         composable<Nav.Skills> { SkillsScreen()}
-        composable<Nav.Stats> { }
+        composable<Nav.Stats> { StatsScreen()}
         composable<Nav.Achievements> { AchievementsScreen() }
         composable<Nav.Market> { }
         composable<Nav.Quests> { }
         composable<Nav.Customizations> { }
         composable<Nav.SeasonalShop> { }
-        composable<Nav.TimeTravelers> { }
+        composable<Nav.TimeTravelers> { TimeTravelers()}
         composable<Nav.CustomizeAvatar> { }
-        composable<Nav.Equipment> { }
+        composable<Nav.Equipment> { EquipmentScreen()}
         composable<Nav.Items> {
             InventoryItems(
                 navHostController = navController,
-                function = viewModel::onClick
+                functionApplyNavState = drawerMenuViewModel::onClick
             )
         }
-        composable<Nav.PetsMounts> { }
+        composable<Nav.PetsMounts> { PetsMounts() }
         composable<Nav.PurchaseGems> { }
         composable<Nav.Subscription> { }
         composable<Nav.Party> { }
@@ -68,7 +68,9 @@ fun DrawerScreens(
         composable<Nav.News> { }
         composable<Nav.Support> { }
         composable<Nav.About> { }
+        composable<Nav.Exit> { }
     }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.Start,

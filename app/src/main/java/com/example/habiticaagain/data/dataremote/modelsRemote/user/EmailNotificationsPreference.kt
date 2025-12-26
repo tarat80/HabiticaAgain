@@ -4,18 +4,18 @@ package com.example.habiticaagain.data.dataremote.modelsRemote.user
 
 
 data class EmailNotificationsPreference (
-    val unsubscribeFromAll: Boolean = false,
-    val invitedParty: Boolean = false,
-    val invitedQuest: Boolean = false,
-    val majorUpdates: Boolean = false,
-    val wonChallenge: Boolean = false,
-    val invitedGuild: Boolean = false,
-    val newPM: Boolean = false,
-    val questStarted: Boolean = false,
-    val giftedGems: Boolean = false,
-    val giftedSubscription: Boolean = false,
-    val subscriptionReminders: Boolean = false,
-    val onboarding: Boolean = false,
-    val kickedGroup: Boolean = false,
-    val contentRelease: Boolean = false
+    val unsubscribeFromAll: Boolean,
+    val invitedParty: Boolean,
+    val invitedQuest: Boolean,
+    val majorUpdates: Boolean,
+    val wonChallenge: Boolean,
+    val invitedGuild: Boolean,
+    val newPM: Boolean,
+    val questStarted: Boolean,
+    val giftedGems: Boolean,
+    val giftedSubscription: Boolean,
+    val subscriptionReminders: Boolean,
+    val onboarding: Boolean,
+    val kickedGroup: Boolean,
+    val contentRelease: Boolean
 )

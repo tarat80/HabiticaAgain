@@ -1,3 +1,27 @@
 <resources>
     <string name="app_name">HabiticaAgain</string>
+    <string name="tasks">Tasks</string>
+    <string name="settings">Settings</string>
+    <string name="notifications">Nonifications</string>
+    <string name="messages">Messages</string>
+    <string name="skills">Skills</string>
+    <string name="stats">Stats</string>
+    <string name="achievements">Achievments</string>
+    <string name="market">Market</string>
+    <string name="quests">Quests</string>
+    <string name="customizations">Customizations</string>
+    <string name="seasonalShop">Seasonal Shop</string>
+    <string name="timeTravelers">Time Travelers</string>
+    <string name="customizeAvatar">Customize Avatar</string>
+    <string name="equipment">Equipment</string>
+    <string name="items">Items</string>
+    <string name="petsMounts"><![CDATA[Pets & Mounts]]></string>
+    <string name="purchaseGems">Purchase Gems</string>
+    <string name="subscription">Subscription</string>
+    <string name="party">Party</string>
+    <string name="challenges">Challenges</string>
+    <string name="news">News</string>
+    <string name="support">Support</string>
+    <string name="about">About</string>
+    <string name="exit">Exit</string>
 </resources>

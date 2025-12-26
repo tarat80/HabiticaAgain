@@ -21,10 +21,6 @@ class HeaderViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            headerRepository.loadUserRemoteToDb().collect {
-                delay(1)
-                state = it.combine(mapper, state)
-            }
             val id = dataStoreWrapper.idFlow().first()
             headerRepository.loadUserFromDb(id).collect {
                  state = it.combine(mapper, state)

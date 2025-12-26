@@ -3,8 +3,8 @@ package com.example.habiticaagain.data.dataremote
 
 
 data class HabitResponse<T> (
-    val data: T? = null,
+    val data: T?,
    // var notifications: List<Notification>? = null,
-    val success: Boolean? = null,
-    val message: String? = null
+    val success: Boolean?,
+    val message: String?
 )

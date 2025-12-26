@@ -89,4 +89,7 @@ interface Nav {
     @Serializable
     object About : Nav
 
+    @Serializable
+    object Exit : Nav
+
 }

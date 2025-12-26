@@ -9,7 +9,7 @@ data class UserParty(
     @SerializedName("_id")
     val id: String = "",
     @SerializedName("quest")
-    val quest: com.example.habiticaagain.data.dataremote.modelsRemote.user.Quest? = null,
+    val questUserRemote: com.example.habiticaagain.data.dataremote.modelsRemote.user.QuestUserRemote? = null,
     val seeking: Date? = null,
     @SerializedName("order")
     val partyOrder: String? = null, // Order to display ppl

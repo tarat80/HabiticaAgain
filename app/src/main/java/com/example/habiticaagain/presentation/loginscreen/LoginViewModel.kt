@@ -10,6 +10,7 @@ import com.example.habiticaagain.data.dataremote.auth.UserAuth
 import com.example.habiticaagain.data.localStore.DataStoreWrapper
 import com.example.habiticaagain.presentation.loginscreen.repository.LoginRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -19,12 +20,12 @@ class LoginViewModel @Inject constructor(
     private val loginRepository: LoginRepository,
     private val dataStoreWrapper: DataStoreWrapper,
     private val encryptedFileWrapper: EncryptedFileWrapper
-) : ViewModel(), Ui {
+) : ViewModel(), ILoginViewModel {
 
     var state by mutableStateOf(LoginState())
         private set
 
-    private var job: Job? = null
+    private var job: Job? =  null
 
     override fun onName(string: String) {
         state = state.copy(name = string)
@@ -43,10 +44,14 @@ class LoginViewModel @Inject constructor(
     }
 
     override fun onButtonClk() {
-
         job?.cancel()
         job = viewModelScope.launch {
-            loginRepository.onLogin(UserAuth()).let { result ->
+            loginRepository.onLogin(UserAuth(
+                username = state.name,
+                password = state.password,
+                confirmPassword = state.repeatedPassword,
+                email = state.email
+            )).let { result ->
                 if (
                     result.apiToken.isNotBlank() &&
                     result.id.isNotBlank()
@@ -74,9 +79,9 @@ class LoginViewModel @Inject constructor(
 
 
 data class LoginState(
-    val name: String = "",
-    val password: String = "",
-    val repeatedPassword: String = "",
-    val email: String = "",
+    val name: String = "36tarat36@gmail.com",
+    val password: String = "1234567890",
+    val repeatedPassword: String = "1234567890",
+    val email: String = "35tarat36@gmail.com",
     val id: String = "",
 )

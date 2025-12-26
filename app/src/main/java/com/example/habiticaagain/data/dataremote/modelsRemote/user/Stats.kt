@@ -5,22 +5,30 @@ import com.google.gson.annotations.SerializedName
 
 
 data class Stats(
-    @SerializedName("con")
-    val constitution: Int,
-    @SerializedName("str")
-    val strength: Int,
-    @SerializedName("per")
-    val per: Int,
-    @SerializedName("int")
-    val intelligence: Int,
-    val points: Int,
+    @SerializedName("buffs")
+    val buffs : Buffs,
+    @SerializedName("training")
+    val training : Training,
+    @SerializedName("hp")
+    val hp: Double,
+    @SerializedName("mp")
+    val mp: Double,
+    @SerializedName("exp")
+    val exp: Double,
+    @SerializedName("gp")
+    val gp: Double,
     val lvl: Int,
     @SerializedName("class")
     val habitClass: String,
-    val gp: Double,
-    val exp: Double,
-    val mp: Double,
-    val hp: Double,
+    val points: Int,
+    @SerializedName("str")
+    val strength: Int,
+    @SerializedName("con")
+    val constitution: Int,
+    @SerializedName("int")
+    val intelligence: Int,
+    @SerializedName("per")
+    val per: Int,
     val toNextLevel: Int,
     val maxHealth: Int,
     val maxMP: Int

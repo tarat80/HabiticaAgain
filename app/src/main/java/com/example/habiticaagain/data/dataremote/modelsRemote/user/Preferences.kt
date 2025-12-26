@@ -1,31 +1,43 @@
 package com.example.habiticaagain.data.dataremote.modelsRemote.user
 
+import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
 
 
 data class Preferences(
-    val hair: com.example.habiticaagain.data.dataremote.modelsRemote.user.Hair? = null,
-    val suppressModals: com.example.habiticaagain.data.dataremote.modelsRemote.user.SuppressedModals? = null,
+    val hair: Hair? = null,
+    val emailNotifications: EmailNotificationsPreference? = null,
+    val pushNotifications: PushNotifications,
+    val suppressModals: SuppressedModals? = null,
+    val tasks: UserTaskPreferences? = null,
+    val language: String? = null,
+    val dayStart: Int = 0,
+    val size: String? = null,
+    val hideHeader: Boolean,
+    val skin: String,
+    val shirt: String? = null,
+    val timezoneOffset: Int = 0,
+    val sound: String? = null,
+    val chair: String? = null,
+    val allocationMode: String? = null,
+    val autoEquip: Boolean = true,
     val costume: Boolean = false,
-    @SerializedName("disableClasses")
-    val disableClasses: Boolean = false,
+    val dateFormat: String,
     @SerializedName("sleep")
     val sleep: Boolean = false,
-    val dailyDueDefaultView: Boolean = false,
-    val automaticAllocation: Boolean = false,
-    val allocationMode: String? = null,
-    val shirt: String? = null,
-    val skin: String? = null,
-    val size: String? = null,
+    val stickyHeader: Boolean,
+    @SerializedName("disableClasses")
+    val disableClasses: Boolean = false,
+    val newTaskEdit: Boolean,
+    val dailyDueDefaultView: Boolean,
+    val advancedCollapsed: Boolean,
+    val toolBarCollapsed: Boolean,
+    val reverseChatOrder: Boolean,
+    val developerMode: Boolean,
+    val displayInviteToPartyWhenPartyIs1: Boolean,
+    val webhooks: JsonObject,
+    val improvementCtegories: JsonObject,
     val background: String? = null,
-    val chair: String? = null,
-    val language: String? = null,
-    val sound: String? = null,
-    val dayStart: Int = 0,
-    val timezoneOffset: Int = 0,
     val timezoneOffsetAtLastCron: Int = 0,
-    val pushNotifications: com.example.habiticaagain.data.dataremote.modelsRemote.user.PushNotificationsPreference? = null,
-    val emailNotifications: com.example.habiticaagain.data.dataremote.modelsRemote.user.EmailNotificationsPreference? = null,
-    val autoEquip: Boolean = true,
-    val tasks: com.example.habiticaagain.data.dataremote.modelsRemote.user.UserTaskPreferences? = null,
+    val automaticAllocation: Boolean = false,
 )

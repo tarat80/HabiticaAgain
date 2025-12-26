@@ -1,6 +1,6 @@
 package com.example.habiticaagain.presentation.authorizedArea.tasksScreen.appHeader
 
-import com.example.habiticaagain.data.localdatabase.UserFromBase
+import com.example.habiticaagain.data.localdatabase.modelsLocal.user.UserFromBase
 
 interface Cargo {
 

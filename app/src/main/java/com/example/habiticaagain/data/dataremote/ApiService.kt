@@ -3,9 +3,8 @@ package com.example.habiticaagain.data.dataremote
 import com.example.habiticaagain.data.dataremote.modelsRemote.user.User
 import com.example.habiticaagain.data.dataremote.auth.UserAuth
 import com.example.habiticaagain.data.dataremote.auth.UserAuthSocial
-import com.example.habiticaagain.data.dataremote.modelsRemote.ContentResult
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonObject
+import com.example.habiticaagain.data.dataremote.modelsRemote.content.ContentResult
+import com.google.gson.JsonObject
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
@@ -45,8 +44,8 @@ interface ApiService {
         @Query("language") language: String
     ): HabitResponse<ContentResult>
 
-
-
+    @GET("user/anonymized/")
+    suspend fun getContent2(): HabitResponse<JsonObject>
 
     companion object{
         const val BASE_URL ="https://habitica.com/api/v3/"

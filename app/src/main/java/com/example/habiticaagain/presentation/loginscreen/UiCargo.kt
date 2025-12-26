@@ -2,29 +2,29 @@ package com.example.habiticaagain.presentation.loginscreen
 
 interface UiCargo {
 
-    fun unpack(ui: Ui)
+    fun unpack(iLoginViewModel: ILoginViewModel)
 
     data class Name(private val string: String) : UiCargo {
-        override fun unpack(ui: Ui) =ui.onName(string)
+        override fun unpack(iLoginViewModel: ILoginViewModel) =iLoginViewModel.onName(string)
     }
 
     data class Password(private val string: String) : UiCargo {
-        override fun unpack(ui: Ui) =ui.onPassword(string)
+        override fun unpack(iLoginViewModel: ILoginViewModel) =iLoginViewModel.onPassword(string)
     }
 
     data class RepeatedPassword(private val string: String) : UiCargo {
-        override fun unpack(ui: Ui) = ui.onRepeatPass(string)
+        override fun unpack(iLoginViewModel: ILoginViewModel) = iLoginViewModel.onRepeatPass(string)
     }
 
     data class Email(private val string: String) : UiCargo {
-        override fun unpack(ui: Ui)= ui.onEmail(string)
+        override fun unpack(iLoginViewModel: ILoginViewModel)= iLoginViewModel.onEmail(string)
     }
 
     object Button : UiCargo {
-        override fun unpack(ui: Ui) = ui.onButtonClk()
+        override fun unpack(iLoginViewModel: ILoginViewModel) = iLoginViewModel.onButtonClk()
     }
 
     object ScreenLoad: UiCargo {
-        override fun unpack(ui: Ui) =ui.onScreenLoaded()
+        override fun unpack(iLoginViewModel: ILoginViewModel) =iLoginViewModel.onScreenLoaded()
     }
 }
